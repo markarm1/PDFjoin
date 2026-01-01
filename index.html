@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFjoin - Merge PDF Files Easily</title>
+    <meta name="description"
+        content="A modern, aesthetic web tool to merge multiple PDF files into one. Fast, secure, and client-side only.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+
+<body>
+    <div class="glass-container">
+        <header>
+            <h1>PDF<span>join</span></h1>
+            <p>Combine multiple PDFs into one seamless document.</p>
+        </header>
+
+        <main>
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Drag & Drop PDF files or <span>Browse</span></p>
+                    <input type="file" id="file-input" multiple accept="application/pdf" hidden>
+                </div>
+            </div>
+
+            <div id="file-list-container" class="file-list-container hidden">
+                <h3>Selected Files</h3>
+                <ul id="file-list" class="file-list"></ul>
+
+                <div class="filename-input-container">
+                    <label for="filename-input">Output Filename</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="filename-input" placeholder="merged" value="merged">
+                        <span class="extension">.pdf</span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="clear-btn" class="secondary-btn">Clear All</button>
+                    <button id="merge-btn" class="primary-btn">Merge PDFs</button>
+                </div>
+            </div>
+
+            <div id="status" class="status"></div>
+        </main>
+
+        <footer>
+            <p>Secure & Private: Files are processed locally in your browser.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
